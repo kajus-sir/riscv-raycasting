@@ -15,6 +15,10 @@ void set_leds(int led_mask);
 void set_displays(int display_number, int value);
 int digit_to_segments(int digit);
 
+// ===== Buffer =====
+void vga_init(void);  
+void present(void);
+
 // ===== Timer =====
 #define TICKS_PER_SEC 30
 

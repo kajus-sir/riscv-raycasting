@@ -62,6 +62,8 @@ void enable_movement(){
 int main(void) {
     print("Hej fran DTEK-V!\n");
     timer_init();
+    vga_init();       
+    show_fps(0);
 
     unsigned int last_tick = timer_ticks;
     unsigned int second_start = timer_ticks;
@@ -79,6 +81,7 @@ int main(void) {
             test_wall_color();      // tillfälligt, tills 3D-vyn finns
         }
 
+        present();
         frames++;                                          // NY: en frame till är klar
 
         if (timer_ticks - second_start >= TICKS_PER_SEC) { // NY: har en sekund gått?
