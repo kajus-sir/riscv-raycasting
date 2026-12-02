@@ -42,23 +42,29 @@ void test_timer () {
 
 Player player = { 1.5f, 1.5f, 1.0f, 0.0f };   
 
+void enable_movement(){
+    if (input_move_forward())  player_move_forward(&player);
+    if (input_move_backward()) player_move_backward(&player);
+    if (input_turn_left())     player_turn_left(&player);
+    if (input_turn_right())    player_turn_right(&player);
+}
+
 int main(void) {
     print("Hej fran DTEK-V!\n");
+    timer_init();
 
-    // draw_map();
-    // test();
-    test_wall_color();
-    test_timer();
+    unsigned int last_tick = timer_ticks;
+    while (1) {
+        while (timer_ticks == last_tick) { }   // vänta på nästa tick
+        last_tick = timer_ticks;
 
-    while (1) { 
-        if (input_move_forward())  player_move_forward(&player);
-        if (input_move_backward()) player_move_backward(&player);
-        if (input_turn_left())     player_turn_left(&player);
-        if (input_turn_right())    player_turn_right(&player);
-     
-     
-        draw_player(&player);
+        enable_movement();
 
-        for (volatile int i = 0; i < 100000; i++) { }
+        if (input_map_view()) {
+            draw_map();
+            draw_player(&player);
+        } else {
+            test_wall_color();      // tillfälligt, tills 3D-vyn finns
+        }
     }
 }
