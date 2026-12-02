@@ -40,6 +40,16 @@ void test_timer () {
     }
 }
 
+void show_fps(int fps){
+    for (int i = 0; i < 6; i++) {
+        set_displays(i, 0xFF);          // 0xFF = alla segment släckta
+    }
+
+    set_displays(0, digit_to_segments(fps % 10));   // entalet
+    set_displays(1, digit_to_segments(fps / 10));   // tiotalet
+    set_displays(2, digit_to_segments(fps / 100 % 10));    // hundratal
+}
+
 Player player = { 1.5f, 1.5f, 1.0f, 0.0f };   
 
 void enable_movement(){
@@ -54,17 +64,27 @@ int main(void) {
     timer_init();
 
     unsigned int last_tick = timer_ticks;
+    unsigned int second_start = timer_ticks;
+    int frames = 0;
     while (1) {
-        while (timer_ticks == last_tick) { }   // vänta på nästa tick
-        last_tick = timer_ticks;
-
-        enable_movement();
-
+        while (last_tick != timer_ticks) {
+            last_tick++;
+            enable_movement();
+        }
+      
         if (input_map_view()) {
             draw_map();
             draw_player(&player);
         } else {
             test_wall_color();      // tillfälligt, tills 3D-vyn finns
+        }
+
+        frames++;                                          // NY: en frame till är klar
+
+        if (timer_ticks - second_start >= TICKS_PER_SEC) { // NY: har en sekund gått?
+            show_fps(frames);                     // NY: visa (tillfälligt)
+            frames = 0;
+            second_start = timer_ticks;
         }
     }
 }
