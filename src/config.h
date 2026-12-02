@@ -27,6 +27,9 @@
 #define SIDE_X  0   // korsade en vertikal linje -> väggen vetter öst/väst, full ljusstyrka
 #define SIDE_Y  1   // korsade en horisontell linje -> väggen vetter nord/syd, mörkare
 
+// ===== Kamera =====
+#define PLANE_LEN  0.66f   // tan(fov/2), 0.66 ger ca 66 graders synfält
+
 #define CELL_SIZE (SCREEN_H / MAP_H)   // 240 / 12 = 20 pixlar per ruta
 
 #define PLAYER_SIZE        5   // spelaren ritas som en 5x5-ruta

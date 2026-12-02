@@ -76,7 +76,7 @@ int main(void) {
             draw_map();
             draw_player(&player);
         } else {
-            test_wall_color();      // tillfälligt, tills 3D-vyn finns
+            draw_3d(&player);      // tillfälligt, tills 3D-vyn finns
         }
 
         frames++;                                          // NY: en frame till är klar

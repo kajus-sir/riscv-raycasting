@@ -3,6 +3,7 @@
 #include "platform.h"
 #include "config.h"
 #include "player.h"
+#include "raycast.h"
 
 void draw_map(void) {
     for (int y = 0; y < MAP_H; y++) {
@@ -16,6 +17,17 @@ void draw_map(void) {
             }
             draw_rect(x * CELL_SIZE, y * CELL_SIZE, CELL_SIZE, CELL_SIZE, color);
         }
+    }
+}
+
+void draw_3d(const Player *player) {
+    static RayHit hits[SCREEN_W];
+    cast_rays(player, hits);
+
+    for (int x = 0; x < SCREEN_W; x++) {
+        int height = (int)(SCREEN_H / hits[x].dist);
+        if (height > SCREEN_H) height = SCREEN_H;
+        draw_column(x, height, wall_color(hits[x].type, hits[x].side));
     }
 }
 
