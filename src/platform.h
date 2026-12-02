@@ -16,7 +16,7 @@ void set_displays(int display_number, int value);
 int digit_to_segments(int digit);
 
 // ===== Timer =====
-#define TICKS_PER_SEC 10                 // ett tick var 100 ms
+#define TICKS_PER_SEC 30
 
 extern volatile unsigned int timer_ticks;
 void timer_init(void);
