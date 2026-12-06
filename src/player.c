@@ -1,4 +1,4 @@
-// Ansvar: Kajus + Hugo
+// Ansvar: Kajus
 
 #include "map.h"
 #include "player.h"

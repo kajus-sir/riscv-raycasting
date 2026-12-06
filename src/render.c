@@ -1,3 +1,4 @@
+//Ansvar: Kajus + Hugo
 #include "render.h"
 #include "map.h"
 #include "platform.h"
