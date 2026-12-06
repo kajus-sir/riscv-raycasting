@@ -130,5 +130,6 @@ loop:	j loop
 enable_interrupt:
 	li   t0, 0x10000
 	csrs mie, t0
-	csrsi mstatus, 0x8
+	li   t0, 0x8
+	csrs mstatus, t0      /* csrsi verkar inte fungera på DTEK-V */
 	jr   ra
