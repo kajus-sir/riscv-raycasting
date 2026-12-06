@@ -87,3 +87,31 @@ void draw_player(const Player *player) {
         pixel(line_x, line_y, YELLOW);
     }
 }
+
+// Ritar var 10:e stråle i kartvyn, från spelaren till väggen den träffar
+void draw_rays(const Player *player) {
+    static RayHit hits[SCREEN_W];
+    cast_rays(player, hits);
+
+    // Spelarens position i pixlar
+    int x0 = (int) (player->x * CELL_SIZE);
+    int y0 = (int) (player->y * CELL_SIZE);
+
+    for (int i = 0; i < SCREEN_W; i += 10) {
+        // Träffpunkten i pixlar
+        int x1 = (int) (hits[i].hit_x * CELL_SIZE);
+        int y1 = (int) (hits[i].hit_y * CELL_SIZE);
+
+        // Antal steg = den längsta sidan, så att linjen blir hel
+        int dx = x1 - x0;
+        int dy = y1 - y0;
+        int abs_dx = dx < 0 ? -dx : dx;
+        int abs_dy = dy < 0 ? -dy : dy;
+        int steps = abs_dx > abs_dy ? abs_dx : abs_dy;
+        if (steps == 0) continue;
+
+        for (int s = 0; s <= steps; s++) {
+            pixel(x0 + dx * s / steps, y0 + dy * s / steps, GREEN);
+        }
+    }
+}

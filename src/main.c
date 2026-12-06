@@ -80,6 +80,7 @@ int main(void) {
 
         if (input_map_view()) {
             draw_map();
+            draw_rays(&player);
             draw_player(&player);
         } else {
             draw_3d(&player);
