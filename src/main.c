@@ -4,6 +4,7 @@
 #include "render.h"
 #include "input.h"
 #include "perf.h"
+#include "raycast.h"
 
 // Test: ritar kolumner med olika höjd och färg
 void test(void) {
@@ -39,6 +40,29 @@ void test_timer(void) {
     }
 }
 
+// Test: skjuter mittstrålen från (1.5, 1.5) och jämför avståndet med det
+// vi räknat ut för hand från kartan. Avståndet skrivs ut gånger 100.
+static void test_one_distance(char *name, float dir_x, float dir_y, int expected) {
+    static RayHit hits[SCREEN_W];
+    Player p = { 1.5f, 1.5f, dir_x, dir_y };
+    cast_rays(&p, hits);
+
+    int got = (int) (hits[SCREEN_W / 2].dist * 100.0f + 0.5f);
+    print(name); print(": "); print_dec(got);
+    print(" (ska vara "); print_dec(expected); print(")");
+    print(got == expected ? "  OK\n" : "  FEL\n");
+}
+
+// Test: kända avstånd i kartan. Körs med switch 7 uppe vid start.
+static void test_distances(void) {
+    print("\n== Avstandstest (avstand x100) ==\n");
+    test_one_distance("hoger (+x)", 1.0f, 0.0f, 450);              // vägg vid x = 6
+    test_one_distance("vanster (-x)", -1.0f, 0.0f, 50);            // vägg vid x = 0
+    test_one_distance("ner (+y)", 0.0f, 1.0f, 350);                // vägg vid y = 5
+    test_one_distance("upp (-y)", 0.0f, -1.0f, 50);                // vägg vid y = 0
+    test_one_distance("diagonal mot horn", 0.7071f, 0.7071f, 212); // exakt i hörnet (3, 3)
+}
+
 static void show_fps(int fps) {
     for (int i = 3; i < 6; i++) {
         set_displays(i, 0xFF);   // släckt
@@ -66,6 +90,10 @@ int main(void) {
 
     if (get_sw() & (1 << 8)) {   // switch 8 uppe vid start = mätläge
         perf_run(&player);
+    }
+
+    if (get_sw() & (1 << 7)) {   // switch 7 uppe vid start = avståndstest
+        test_distances();
     }
 
     unsigned int last_tick = timer_ticks;

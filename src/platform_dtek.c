@@ -1,3 +1,4 @@
+//Ansvar: Kajus + Hugo
 #include "platform.h"
 
 // VGA-minnet rymmer exakt två bilder

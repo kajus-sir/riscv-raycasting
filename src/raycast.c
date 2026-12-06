@@ -1,4 +1,4 @@
-// Ansvar: Kajus + Hugo
+// Ansvar: Hugo
 
 #include "raycast.h"
 #include "map.h"
