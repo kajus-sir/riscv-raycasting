@@ -6,6 +6,23 @@
 
 // p = spelare, rd = strålens riktning
 
+/*
+ * Kastar en stråle med DDA och returnerar första väggen den träffar.
+ *
+ * px, py         = spelarens position
+ * rdx, rdy       = strålens riktning
+ * mx, my         = nuvarande ruta i kartan
+ * ddx, ddy       = stråldistans för att korsa en hel ruta i x/y (|1/rd|)
+ * step_x, step_y = stegriktning i kartan (-1 eller +1)
+ * side_x, side_y = stråldistans till nästa x-/y-linje
+ * side           = senast korsad linje (SIDE_X eller SIDE_Y)
+ *
+ * hit.dist       = vinkelrätt avstånd till väggen
+ * hit.hit_x/y    = träffpunkt i världen
+ * hit.side       = vilken sida av väggen som träffades
+ * hit.type       = väggtyp (WALL_RED om utanför kartan)
+ */
+
 static RayHit cast_single_ray(float px, float py, float rdx, float rdy) {
     int mx = (int)px, my = (int)py;            // rutan vi står i
 
