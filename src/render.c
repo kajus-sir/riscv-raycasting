@@ -25,7 +25,7 @@ void draw_3d(const Player *player) {
     cast_rays(player, hits);
 
     for (int x = 0; x < SCREEN_W; x++) {
-        int height = (int)(SCREEN_H / hits[x].dist);
+        int height = (int)((SCREEN_H << 16) / hits[x].dist);
         if (height > SCREEN_H) height = SCREEN_H;
         draw_column(x, height, wall_color(hits[x].type, hits[x].side));
     }

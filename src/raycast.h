@@ -7,8 +7,8 @@
 #include "platform.h"
 
 typedef struct {
-    float dist;          // vinkelrätt avstånd i rutor
-    float hit_x, hit_y;  // träffpunkt, för #7
+    fix dist;          // vinkelrätt avstånd i rutor
+    fix hit_x, hit_y;  // träffpunkt, för #7
     int type;            // map-värdet: WALL_RED/GREEN/BLUE
     int side;            // SIDE_X eller SIDE_Y
 } RayHit;

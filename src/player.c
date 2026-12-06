@@ -2,8 +2,9 @@
 
 #include "map.h"
 #include "player.h"
+#include "fixed.h"
 
-#define MOVE_SPEED  0.05f  
+#define MOVE_SPEED  TO_FIX(0.05)
 
 // Färdiga värden för en sväng på 0.1 radianer (ca 6 grader)
 #define TURN_COS    0.9950f
