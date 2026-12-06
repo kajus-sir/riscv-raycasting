@@ -3,6 +3,7 @@
 #include "dtekv-lib.h"
 #include "render.h"
 #include "input.h"
+#include "perf.h"
 
 // Test: ritar kolumner med olika höjd och färg
 void test(void) {
@@ -62,6 +63,10 @@ int main(void) {
     timer_init();
     vga_init();
     show_fps(0);
+
+    if (get_sw() & (1 << 8)) {   // switch 8 uppe vid start = mätläge
+        perf_run(&player);
+    }
 
     unsigned int last_tick = timer_ticks;
     unsigned int second_start = timer_ticks;
