@@ -5,7 +5,8 @@ OBJECTS ?= $(addsuffix .o, $(basename $(notdir $(SOURCES))))
 LINKER ?= $(SRC_DIR)/dtekv-script.lds
 
 TOOLCHAIN ?= riscv32-unknown-elf-
-CFLAGS ?= -Wall -nostdlib -O3 -mabi=ilp32 -march=rv32imzicsr -fno-builtin
+OPT ?= -O3
+CFLAGS ?= -Wall -nostdlib $(OPT) -mabi=ilp32 -march=rv32imzicsr -fno-builtin
 
 
 build: clean main.bin
@@ -19,7 +20,7 @@ main.bin: main.elf
 	$(TOOLCHAIN)objdump -D $< > $<.txt
 
 clean:
-	rm -f *.o *.elf *.bin *.txt
+	rm -f *.o *.elf *.bin *.elf.txt
 
 TOOL_DIR ?= ./tools
 run: main.bin
