@@ -26,9 +26,5 @@ int is_wall(int x, int y){
         return 1;
     }
 
-    if (map[y][x] == 0) {
-        return 0;
-    }
-
-    return 1;
-};
+    return map[y][x] != 0;
+}

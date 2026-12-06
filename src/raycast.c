@@ -4,8 +4,24 @@
 #include "map.h"
 #include "config.h"
 
-//p = player
-//rd = raydirection
+// p = spelare, rd = strålens riktning
+
+/*
+ * Kastar en stråle med DDA och returnerar första väggen den träffar.
+ *
+ * px, py         = spelarens position
+ * rdx, rdy       = strålens riktning
+ * mx, my         = nuvarande ruta i kartan
+ * ddx, ddy       = stråldistans för att korsa en hel ruta i x/y (|1/rd|)
+ * step_x, step_y = stegriktning i kartan (-1 eller +1)
+ * side_x, side_y = stråldistans till nästa x-/y-linje
+ * side           = senast korsad linje (SIDE_X eller SIDE_Y)
+ *
+ * hit.dist       = vinkelrätt avstånd till väggen
+ * hit.hit_x/y    = träffpunkt i världen
+ * hit.side       = vilken sida av väggen som träffades
+ * hit.type       = väggtyp (WALL_RED om utanför kartan)
+ */
 
 static RayHit cast_single_ray(float px, float py, float rdx, float rdy) {
     int mx = (int)px, my = (int)py;            // rutan vi står i
@@ -24,7 +40,7 @@ static RayHit cast_single_ray(float px, float py, float rdx, float rdy) {
     while (1) {
         if (side_x < side_y) { side_x += ddx; mx += step_x; side = SIDE_X; }
         else                 { side_y += ddy; my += step_y; side = SIDE_Y; }
-        if (is_wall(mx, my)) break;           // is_wall ger 1 utanför kartan, så loopen slutar alltid
+        if (is_wall(mx, my)) break;           // utanför kartan räknas som vägg
     }
 
     RayHit hit;
@@ -37,8 +53,7 @@ static RayHit cast_single_ray(float px, float py, float rdx, float rdy) {
 }
 
 void cast_rays(const Player *player, RayHit hits[SCREEN_W]) {
-    // Kameraplanet står vinkelrätt mot blickriktningen. Längden PLANE_LEN = tan(fov/2),
-    // så vi slipper räkna tan på kortet.
+    // Kameraplanet, vinkelrätt mot blicken
     float plane_x = -player->dir_y * PLANE_LEN;
     float plane_y =  player->dir_x * PLANE_LEN;
 

@@ -2,7 +2,6 @@
 #include "map.h"
 #include "platform.h"
 #include "config.h"
-#include "player.h"
 #include "raycast.h"
 
 void draw_map(void) {
@@ -60,7 +59,7 @@ unsigned char wall_color(int type, int side) {
         color = BLUE;
     }
     else {
-        color = WHITE;   // okänd typ, 
+        color = WHITE;   // okänd typ
     }
 
     if (side == SIDE_Y) {
