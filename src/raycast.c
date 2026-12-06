@@ -4,8 +4,7 @@
 #include "map.h"
 #include "config.h"
 
-//p = player
-//rd = raydirection
+// p = spelare, rd = strålens riktning
 
 static RayHit cast_single_ray(float px, float py, float rdx, float rdy) {
     int mx = (int)px, my = (int)py;            // rutan vi står i
@@ -24,7 +23,7 @@ static RayHit cast_single_ray(float px, float py, float rdx, float rdy) {
     while (1) {
         if (side_x < side_y) { side_x += ddx; mx += step_x; side = SIDE_X; }
         else                 { side_y += ddy; my += step_y; side = SIDE_Y; }
-        if (is_wall(mx, my)) break;           // is_wall ger 1 utanför kartan, så loopen slutar alltid
+        if (is_wall(mx, my)) break;           // utanför kartan räknas som vägg
     }
 
     RayHit hit;
@@ -37,8 +36,7 @@ static RayHit cast_single_ray(float px, float py, float rdx, float rdy) {
 }
 
 void cast_rays(const Player *player, RayHit hits[SCREEN_W]) {
-    // Kameraplanet står vinkelrätt mot blickriktningen. Längden PLANE_LEN = tan(fov/2),
-    // så vi slipper räkna tan på kortet.
+    // Kameraplanet, vinkelrätt mot blicken
     float plane_x = -player->dir_y * PLANE_LEN;
     float plane_y =  player->dir_x * PLANE_LEN;
 

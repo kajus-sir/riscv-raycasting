@@ -1,7 +1,6 @@
 #include "platform.h"
 
-// Framebuffer: varje byte här är en pixel på skärmen
-// VGA-minnet rymmer exakt två bilder (0x08000000-0x080257FF, se DTEK-V-PDF:en)
+// VGA-minnet rymmer exakt två bilder
 #define VGA_BUF0  0x08000000
 #define VGA_BUF1  (VGA_BUF0 + SCREEN_W * SCREEN_H)
 
@@ -22,7 +21,7 @@ void present(void) {
 }
 
 void pixel(int x, int y, unsigned char color) {
-    if (x < 0 || x >= SCREEN_W || y < 0 || y >= SCREEN_H) return; // protect memory
+    if (x < 0 || x >= SCREEN_W || y < 0 || y >= SCREEN_H) return; // utanför skärmen
     VGA[y * SCREEN_W + x] = color;
 }
 
@@ -51,13 +50,13 @@ int get_btn(void){
 }
 
 void set_leds(int led_mask) {
-  volatile int *leds = (volatile int *) 0x04000000;
-  *leds = led_mask;
+    volatile int *leds = (volatile int *) 0x04000000;
+    *leds = led_mask;
 }
 
 void set_displays(int display_number, int value){
-  volatile int *display = (volatile int *) ((display_number * 0x00000010) + 0x04000050);
-  *display = value;
+    volatile int *display = (volatile int *) ((display_number * 0x00000010) + 0x04000050);
+    *display = value;
 }
 
 int digit_to_segments(int digit) {
@@ -72,31 +71,32 @@ int digit_to_segments(int digit) {
         case 7: return 0xF8;   // 0b11111000
         case 8: return 0x80;   // 0b10000000
         case 9: return 0x90;   // 0b10010000
-        default: return 0xFF;  // all segments off (blank)
+        default: return 0xFF;  // släckt
     }
 }
-// ===== Timer (0x04000020, se TIMER.pdf) =====
+
+// ===== Timer =====
 // Register: [0] status (TO), [1] control (ITO/CONT/START), [2] periodl, [3] periodh
 static volatile int *TIMER = (volatile int *) 0x04000020;
 
-#define TIMER_IRQ    16                       // mcause för timeravbrott på DTEK-V
-#define TICK_PERIOD  (30000000 / TICKS_PER_SEC - 1) // 30 MHz, perioden räknas som värde+1
+#define TIMER_IRQ    16                              // timerns avbrottsnummer
+#define TICK_PERIOD  (30000000 / TICKS_PER_SEC - 1)  // klockan är 30 MHz
 
-volatile unsigned int timer_ticks = 0;        // ökas av avbrottet, läses av spelloopen
+volatile unsigned int timer_ticks = 0;   // ökar varje tick
 
-extern void enable_interrupt(void);           // boot.S
+extern void enable_interrupt(void);      // finns i boot.S
 
 void timer_init(void) {
     TIMER[2] = TICK_PERIOD & 0xFFFF;          // periodl
     TIMER[3] = (TICK_PERIOD >> 16) & 0xFFFF;  // periodh
-    TIMER[0] = 0;                             // nollställ ev. gammal TO-flagga
+    TIMER[0] = 0;                             // nollställ TO
     TIMER[1] = 0x7;                           // ITO + CONT + START
-    enable_interrupt();                       // sist, när allt annat är klart
+    enable_interrupt();
 }
 
 void handle_interrupt(unsigned cause) {
     if (cause == TIMER_IRQ) {
-        TIMER[0] = 0;                         // kvittera, annars avbryts vi direkt igen
+        TIMER[0] = 0;   // nollställ avbrottet
         timer_ticks++;
     }
 }

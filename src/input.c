@@ -1,7 +1,7 @@
 #include "input.h"
 #include "platform.h"
 
-int is_switch_on(int n) {
+static int is_switch_on(int n) {
     return (get_sw() >> n) & 1;
 }
 

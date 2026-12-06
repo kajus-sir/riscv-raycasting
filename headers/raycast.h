@@ -8,7 +8,7 @@
 
 typedef struct {
     float dist;          // vinkelrätt avstånd i rutor
-    float hit_x, hit_y;  // träffpunkt, för #7
+    float hit_x, hit_y;  // där strålen träffade
     int type;            // map-värdet: WALL_RED/GREEN/BLUE
     int side;            // SIDE_X eller SIDE_Y
 } RayHit;

@@ -16,7 +16,7 @@ void set_displays(int display_number, int value);
 int digit_to_segments(int digit);
 
 // ===== Buffer =====
-void vga_init(void);  
+void vga_init(void);
 void present(void);
 
 // ===== Timer =====
