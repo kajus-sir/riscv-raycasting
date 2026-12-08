@@ -1,5 +1,6 @@
 //Ansvar: Kajus + Hugo
 #include "platform.h"
+#include "dtekv-lib.h"
 
 // VGA-minnet rymmer exakt två bilder
 #define VGA_BUF0  0x08000000
@@ -8,17 +9,29 @@
 // VGA DMA-kontroller: [0] Buffer, [1] BackBuffer, [2] Resolution, [3] Status
 static volatile int *VGA_CTRL = (volatile int *) 0x04000100;
 
-// Bilden vi ritar i, alltså den som INTE visas just nu
+// Bilden vi ritar i, alltså den som INTE visas just nu.
+// Vi håller reda på den själva i stället för att lita på kontrollerns register.
+static unsigned int draw_buf = VGA_BUF1;
 static volatile unsigned char *VGA = (volatile unsigned char *) VGA_BUF1;
 
 void vga_init(void) {
-    VGA_CTRL[1] = VGA_BUF1;        // back buffern ska vara bild 1
+    unsigned int front = VGA_CTRL[0]; 
+    print("VGA front vid start: "); print_hex32(front); print("\n");
+
+    draw_buf = (front == VGA_BUF1) ? VGA_BUF0 : VGA_BUF1;  // rita i den andra
+    VGA_CTRL[1] = draw_buf;
+    VGA = (volatile unsigned char *) draw_buf;
 }
 
 void present(void) {
-    VGA_CTRL[0] = 1;               // be om byte: back blir front och tvärtom
-    while (VGA_CTRL[3] & 1) { }    // vänta tills bytet är klart (S-biten)
-    VGA = (volatile unsigned char *) VGA_CTRL[1];   // rita i den andra bilden nu
+    unsigned int done = draw_buf;                          // bilden vi just ritat klart
+
+    VGA_CTRL[0] = 1;                                       // be om byte vid nästa vsync
+    while ((unsigned int) VGA_CTRL[0] != done) { }         // vänta tills den faktiskt visas
+
+    draw_buf = (done == VGA_BUF0) ? VGA_BUF1 : VGA_BUF0;   // rita i den andra nu
+    VGA_CTRL[1] = draw_buf;                                // säg det till kontrollern också
+    VGA = (volatile unsigned char *) draw_buf;
 }
 
 void pixel(int x, int y, unsigned char color) {
